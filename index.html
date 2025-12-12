@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assistente da Adega 🍷</title>
+
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #resposta {
+      margin-top: 20px; background: #f4f4f4;
+      padding: 10px; min-height: 40px;
+      border-radius: 5px;
+    }
+    input { padding: 8px; width: 300px; }
+    button { padding: 8px 14px; margin-left: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h2>Assistente da Adega 🍷</h2>
+
+  <form id="formPergunta">
+    <input id="pergunta" type="text" placeholder="Pergunte algo…" />
+    <button type="submit">Enviar</button>
+  </form>
+
+  <div id="resposta"><strong>Resposta:</strong><p></p></div>
+
+  <script>
+    const form = document.getElementById("formPergunta");
+    const inputPergunta = document.getElementById("pergunta");
+    const divResposta = document.querySelector("#resposta p");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const pergunta = inputPergunta.value;
+      divResposta.textContent = "Carregando...";
+
+      const res = await fetch("http://localhost:3000/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pergunta })
+      });
+
+      const data = await res.json();
+      divResposta.textContent = data.resposta;
+    });
+  </script>
+
+</body>
+</html>
