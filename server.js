@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const OPENAI_API_KEY = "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";
+const OPENAI_API_KEY = a
 
 app.post("/api/chat", async (req, res) => {
   const pergunta = req.body.pergunta;
